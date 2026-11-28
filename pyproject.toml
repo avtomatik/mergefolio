@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mergefolio"
+version = "0.1.0"
+description = "Explicit, strict Word MERGEFIELD rendering without Microsoft Word"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE.md", "NOTICE.md"]
+dependencies = [
+    "lxml>=6.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.6.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "twine>=7.0.0",
+]
+
+[project.urls]
+Inspiration = "https://github.com/Bouke/docx-mailmerge"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
